@@ -1,0 +1,7 @@
+<h2> Parent Component</h2>
+
+<input type="text" [(ngModel)]="inputData" placeholder="enter anything"/>
+
+<button type="button" (click)="onSubmit()"> Submit</button>
+
+<app-child [childMessage]="parentData"></app-child>
