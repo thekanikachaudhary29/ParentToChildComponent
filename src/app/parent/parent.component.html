@@ -1,7 +1,46 @@
-<h2> Parent Component</h2>
+ <h2>Parent Component</h2>
 
-<input type="text" [(ngModel)]="inputData" placeholder="enter anything"/>
+ <p id="desc1">reading other element desceiption This is a infor about other element that Click this button to save your form data </p>
 
-<button type="button" (click)="onSubmit()"> Submit</button>
+<!-- Send message to child -->
+<input type="text" [(ngModel)]="inputData" placeholder="Enter message for child" />
+<button aria-label="Parent to child button" aria-describedby="desc1" type="button" (click)="onSubmit()">Button</button>
 
-<app-child [childMessage]="parentData"></app-child>
+<hr/>
+
+<!-- Switch dropdown mode -->
+<button (click)="toggleMode()">
+  Switch to {{ selectionMode === 'single' ? 'Multiple' : 'Single' }} Select
+</button>
+
+<!-- Single select -->
+<div *ngIf="selectionMode === 'single'">
+  <label>Select one:</label>
+
+  <select (change)="onSelectChange($event)">
+    <option *ngFor="let option of options" [value]="option">
+        {{ option }}
+    </option>
+  </select>
+</div>
+
+<!-- Multiple select -->
+<div *ngIf="selectionMode === 'multiple'">
+  <label>Select multiple:</label>
+  <select multiple (change)="onSelectChange($event)">
+    <option *ngFor="let option of options" [value]="option">
+        {{ option }}
+    </option>
+  </select>
+</div>
+
+<hr/>
+
+<!-- Child component -->
+<app-child 
+  [childMessage]="parentData" 
+  [selectedItems]="selectedValues"
+  (notifyParent)="messageReceived($event)"> 
+</app-child>
+
+<p><b>Message from child:</b> {{ receivedData }}</p>

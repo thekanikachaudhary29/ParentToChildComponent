@@ -1,0 +1,84 @@
+
+<p>school-form works!</p>
+
+<form [formGroup]="schoolForm" (ngSubmit)="onSubmit()">
+<label> Student Name </label>
+<input formControlName="studentName"><br>
+<p class="error" *ngIf="schoolForm.get('studentName')?.touched && schoolForm.get('studentName')?.hasError('required')">
+  Student Name is required
+</p>
+
+<p class="error" *ngIf="schoolForm.get('studentName')?.touched && schoolForm.get('studentName')?.hasError('maxlength')"> 
+  Minimum length should be 5 characters
+</p>
+
+
+
+<label> Previous School Name </label>
+<input formControlName="previousSchool"/><br>
+<p class="error" *ngIf="schoolForm.get('previousSchool')?.touched && schoolForm.get('previousSchool')?.hasError('required')">
+   School name is required.
+</p>
+<p>
+  <small *ngIf="schoolForm.get('previousSchool')?.touched && schoolForm.get('previousSchool')?.hasError('minlength')">
+    Minimum length should be 3 characters
+  </small>
+</p>
+<br>
+
+<label>Contact Number </label>
+<input formControlName="contactNumber"/><br>
+<p class="error" *ngIf="schoolForm.get('contactNumber')?.touched && schoolForm.get('contactNumber')?.hasError('required')">
+  Contact number is required
+</p>
+<p class="error" *ngIf="schoolForm.get('contactNumber')?.hasError('pattern')">
+  Contact Number should be 10 digits number
+</p>
+
+<!-- <label>Class </label>
+<input FormControlName="class"/><br> -->
+
+<label>Father's Name </label>
+<input formControlName="fatherName"/><br>
+<p class="error" *ngIf="schoolForm.get('fatherName')?.touched && schoolForm.get('fatherName')?.hasError('required')">
+  Father's Name is required
+  </p>
+
+<label> Select Class </label>
+<select formControlName="class">
+  <option value="1">1st Grade</option>
+  <option value="2">2nd Grade</option>
+  <option value="3">3rd Grade</option>
+  <option value="4">4th Grade</option>
+  <option value="5">5th Grade</option>
+</select>
+
+<p class="error" *ngIf="schoolForm.get('class')?.touched && schoolForm.get('class')?.hasError('required')">
+  please select class
+</p>
+<br> 
+
+
+<label> Gender </label>
+<input type="radio" formControlName="gender" value="Male"/> Male
+<input type="radio" formControlName="gender" value="female"> Female <br>
+
+
+<br>
+<div>
+<button type="button" [disabled]="schoolForm.invalid" (click)="onSubmit()">Submit</button>
+
+<button [disabled]="schoolForm.invalid"  (click)="onSave()">Save</button>
+
+<button [disabled]="schoolForm.invalid" (click)="update()">Update</button>
+</div>
+ 
+
+</form>
+
+<!-- <app-form-details [studentData]="submittedData()"></app-form-details> -->
+<app-student-details 
+[studentData]="submittedData"
+(sendToParent)="receiveDataFromChild($event)">
+</app-student-details>
+

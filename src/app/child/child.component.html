@@ -1,3 +1,27 @@
+<p *ngIf="selectedItems.length === 0"> NO OPTIONS SELECTED</p>
+
+<ul *ngIf="selectedItems.length > 0">
+    <li *ngFor="let item of selectedItems" >{{ item }}</li>
+</ul>
+
+<p> Select Value From Parent: {{ selectedItems || 'None Selected' }}</p>
+
+
+
+<!-- <h3> Child To Parent</h3> -->
+<!-- <input type="text" [(ngModel)]="childData" placeholder="type message "/>
+<button (click)="sendMessage()"> Send To Parent</button>  -->
+
+
 <h3>Child Component</h3>
 
-<p> Message from parent : {{ childMessage }}</p>
+
+
+<p><b>Message from parent:</b> {{ childMessage }}</p>
+
+<p *ngIf="selectedItems && selectedItems.length > 0">
+  <b>Selected values from dropdown:</b> {{ selectedItems }}
+</p>
+
+<input type="text" [(ngModel)]="childData" placeholder="Enter data to send to parent" />
+<button aria-label="parent to child Pratik Kanika" role="button"  (click)="sendMessage()">Child to Parent</button>

@@ -1,0 +1,26 @@
+<p>student-details works!</p>
+
+<div *ngIf="studentData">
+<p *ngIf="studentData.draft">
+    Draft saved 
+</p>
+
+  <p>studentName {{ studentData.studentName }}</p><br>
+  <p>previousSchool {{ studentData.previousSchool }} </p><br>
+  <p> contactNumber {{ studentData.contactNumber }}</p><br>
+  <p> class {{ studentData.class }} </p> <br>
+  <p> gender {{ studentData.gender }} </p> <br>
+ <p>  fatherName {{ studentData.fatherName }}</p> <br>
+
+
+ <input [(ngModel)]="editedData.studentName" placeholder="Edit Name"> 
+  <input [(ngModel)]="editedData.previousSchool" placeholder="Edit School"/> 
+   <input [(ngModel)]="editedData.contactNumber" placeholder="Edit contactNumber"> 
+    <input [(ngModel)]="editedData.class" placeholder="Edit class"> 
+     
+      <input [(ngModel)]="editedData.fatherName" placeholder="Edit fatherName"> 
+
+
+ <button [disabled]="!editedData" (click)="sendDataBack()">Update and  Send To Parent </button>
+
+</div>
